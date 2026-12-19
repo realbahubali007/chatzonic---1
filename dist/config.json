@@ -1,0 +1,4 @@
+{
+  "_help": "OPTIONAL. Only needed if the website is NOT served by the ChatZonic Cloudflare Worker (for example GitHub Pages or Netlify). Put the Worker's address here once, e.g. \"chatzonic-matchmaker.yourname.workers.dev\". Leave host empty otherwise.",
+  "helper": { "host": "", "port": 443, "secure": true }
+}

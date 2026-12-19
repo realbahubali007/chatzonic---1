@@ -1,0 +1,10 @@
+{
+  "name": "ChatZonic",
+  "short_name": "ChatZonic",
+  "description": "Private peer-to-peer encrypted chat",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0a0a14",
+  "theme_color": "#0a0a14",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

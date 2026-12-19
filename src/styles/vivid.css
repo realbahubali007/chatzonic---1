@@ -1,0 +1,61 @@
+/* ============================================================
+   VIVID LAYER — colour, spring motion, tactile feedback, performance guards.
+   Loaded after premium.css. Delete the import in main.jsx to get the previous look.
+   ============================================================ */
+:root { --accent3: #22d3ee; --spring2: cubic-bezier(.34, 1.56, .64, 1); --accent-mid: #b865f0; }
+
+/* richer ambient colour behind the whole app (static gradients: free to paint) */
+.app::before {
+  background:
+    radial-gradient(900px 620px at 0% 0%, rgb(var(--accent-rgb) / .22), transparent 60%),
+    radial-gradient(820px 620px at 100% 100%, rgb(var(--accent2-rgb) / .20), transparent 60%),
+    radial-gradient(620px 420px at 72% 8%, rgb(34 211 238 / .11), transparent 62%),
+    radial-gradient(520px 380px at 12% 92%, rgb(251 191 36 / .07), transparent 62%);
+}
+
+/* living gradient text: tiny element, so it is cheap to animate */
+.brand-name, .hero-title .grad {
+  background: linear-gradient(100deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+  background-size: 260% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: hueSlide 9s linear infinite;
+}
+@keyframes hueSlide { to { background-position: -260% 0; } }
+
+/* three-stop glossy buttons that glide on hover */
+.tab-thumb, .seg-thumb { background-image: linear-gradient(135deg, var(--accent), var(--accent-mid) 50%, var(--accent2)); }
+.btn.primary, .send-btn.ready {
+  background-image: linear-gradient(135deg, var(--accent), var(--accent-mid) 50%, var(--accent2));
+  background-size: 170% 100%; background-position: 0 0;
+  transition: background-position .6s var(--ease), transform .25s var(--spring2), box-shadow .3s;
+}
+.btn.primary:hover, .send-btn.ready:hover { background-position: 100% 0; }
+.btn:active, .icon-btn:active, .send-btn:active { transform: scale(.94); transition-duration: .1s; }
+.btn:not(:disabled):hover, .icon-btn:hover { transform: translateY(-1px); }
+.icon-btn:active { transform: scale(.9); }
+
+/* bubbles: 3-colour gloss for sent, tinted glass for received */
+.msg.out .bubble { background: linear-gradient(140deg, var(--accent), var(--accent-mid) 55%, var(--accent2)); }
+.msg.in .bubble { border: 1px solid rgb(var(--accent-rgb) / .14); }
+.msg .bubble { transition: transform .25s var(--spring2), box-shadow .25s; }
+@media (hover: hover) { .msg .bubble:hover { transform: translateY(-1px); } }
+@keyframes bubbleIn { 0% { opacity: 0; transform: translateY(16px) scale(.88); } 55% { opacity: 1; transform: translateY(-2px) scale(1.03); } 100% { opacity: 1; transform: none; } }
+
+/* sidebar list: colourful status and unread */
+.badge { background: linear-gradient(135deg, var(--accent2), var(--accent)); }
+.chat-item:hover { background: linear-gradient(90deg, rgb(var(--accent-rgb) / .12), rgb(var(--accent2-rgb) / .05)); }
+.net-pill.ok { background: rgb(34 197 94 / .14); }
+.net-pill.warn { background: rgb(245 158 11 / .14); }
+.net-pill.bad { background: rgb(239 68 68 / .14); }
+.sb-head::after { background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / .5), rgb(var(--accent2-rgb) / .5), transparent); }
+.chat-head { border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, var(--accent), var(--accent2), var(--accent3)) 1; }
+
+/* keyboard focus is always visible and on-brand */
+:focus-visible { outline: 2px solid var(--accent3); outline-offset: 2px; border-radius: 10px; }
+input:focus-visible, textarea:focus-visible { outline: none; }
+
+/* ---- performance guards ---- */
+.msgs { contain: layout style; }
+/* nothing animates in a background tab */
+html.cz-hidden *, html.cz-hidden *::before, html.cz-hidden *::after { animation-play-state: paused !important; }
+/* the large decorative layers only need the compositor */
+.blob, .flare, .chat-main::before { transform: translateZ(0); backface-visibility: hidden; }

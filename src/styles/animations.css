@@ -1,0 +1,37 @@
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 rgb(34 197 94 / .55); } 70% { box-shadow: 0 0 0 8px rgb(34 197 94 / 0); } 100% { box-shadow: 0 0 0 0 rgb(34 197 94 / 0); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes slideLeft { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes popIn { 0% { opacity: 0; transform: scale(.86) translateY(8px); } 100% { opacity: 1; transform: none; } }
+@keyframes modalIn { from { opacity: 0; transform: translateY(24px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes toastIn { from { opacity: 0; transform: translateY(20px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes shake { 10%, 90% { transform: translateX(-2px); } 20%, 80% { transform: translateX(4px); } 30%, 50%, 70% { transform: translateX(-8px); } 40%, 60% { transform: translateX(8px); } }
+@keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes drift1 { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(8vw, 6vh) scale(1.15); } 66% { transform: translate(-5vw, 10vh) scale(.95); } }
+@keyframes drift2 { 0%, 100% { transform: translate(0, 0) scale(1); } 33% { transform: translate(-9vw, -6vh) scale(1.1); } 66% { transform: translate(6vw, -9vh) scale(1.2); } }
+@keyframes bubbleIn { 0% { opacity: 0; transform: translateY(14px) scale(.9); } 60% { opacity: 1; } 100% { opacity: 1; transform: none; } }
+@keyframes bar { 0% { width: 0; } 100% { width: 100%; } }
+@keyframes dot { 0%, 60%, 100% { transform: translateY(0); opacity: .4; } 30% { transform: translateY(-4px); opacity: 1; } }
+@keyframes ringOut { 0% { transform: scale(.7); opacity: .6; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes flash { 0%, 100% { background: transparent; } 30% { background: rgb(var(--accent-rgb) / .22); } }
+@keyframes listIn { from { opacity: 0; transform: translateX(-14px); } to { opacity: 1; transform: none; } }
+@keyframes auroraMove { 0% { transform: translate(-6%, -4%) rotate(0deg) scale(1); } 50% { transform: translate(6%, 5%) rotate(8deg) scale(1.12); } 100% { transform: translate(-6%, -4%) rotate(0deg) scale(1); } }
+
+.slide-up { animation: slideUp .35s var(--ease); }
+.slide-down { animation: slideDown .4s var(--ease); }
+.slide-left { animation: slideLeft .4s var(--ease); }
+.pop { animation: popIn .4s var(--spring); }
+.shake { animation: shake .55s cubic-bezier(.36, .07, .19, .97); }
+
+/* Motion levels (Settings → Appearance → Animations) */
+:root[data-motion='reduced'] .blob, :root[data-motion='reduced'] .hc, :root[data-motion='reduced'] .ring,
+:root[data-motion='reduced'] .chat-main::before, :root[data-motion='reduced'] .empty-art, :root[data-motion='reduced'] .hero-chat { animation: none !important; }
+:root[data-motion='reduced'] * { animation-duration: .2s !important; transition-duration: .15s !important; }
+:root[data-motion='off'] *, :root[data-motion='off'] *::before, :root[data-motion='off'] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+@media (prefers-reduced-motion: reduce) {
+  :root[data-motion='full'] *, :root[data-motion='full'] *::before, :root[data-motion='full'] *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

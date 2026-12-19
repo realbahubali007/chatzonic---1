@@ -1,0 +1,10 @@
+# Render fallback matchmaker (free web service). Dashboard → New → Blueprint → pick this repo.
+services:
+  - type: web
+    name: chatzonic-matchmaker
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /

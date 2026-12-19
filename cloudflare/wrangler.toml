@@ -1,0 +1,19 @@
+# ChatZonic matchmaker — a PeerJS-compatible signalling server on Cloudflare Workers.
+# It only introduces two browsers to each other. It never sees, stores or forwards chat messages or files.
+name = "chatzonic-matchmaker"
+main = "src/index.js"
+compatibility_date = "2024-11-01"
+
+[[durable_objects.bindings]]
+name = "HUB"
+class_name = "Hub"
+
+# SQLite-backed Durable Object: the only kind available on Cloudflare's free plan.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Hub"]
+
+[vars]
+# Optional: comma-separated list of website origins allowed to use this matchmaker,
+# e.g. "https://yourname.github.io,https://yoursite.netlify.app". Empty = any website may use it.
+ALLOWED_ORIGINS = ""
